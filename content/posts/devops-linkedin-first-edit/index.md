@@ -3,7 +3,7 @@ title: "Updated LinkedIn for DevOps"
 date: 2026-11-13T16:12:18+01:00
 draft: false
 categories: ["devops-blog"]
-tags: ["linkedin kubecraft posting-online"]
+tags: ["linkedin", "kubecraft", "posting-online"]
 ---
 
 I’m a full-time nurse, and I’m teaching myself DevOps. 🚀  
