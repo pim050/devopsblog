@@ -1,6 +1,6 @@
 ---
 title: "Renovate opened 4 PRs for one Flux update. Here's why."
-date: 2026-12-23T21:42:41+01:00
+date: 2026-12-22T21:42:41+01:00
 draft: false
 categories: ["devops-blog"]
 tags: ["homelab","kubernetes","gitops","fluxcd","renovate"]
