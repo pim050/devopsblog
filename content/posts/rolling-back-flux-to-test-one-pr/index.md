@@ -7,7 +7,27 @@ tags: ["homelab","kubernetes","gitops","fluxcd","renovate"]
 ---
 This is a follow-up to my last post, where Renovate opened four PRs for one Flux update. I explained that the single Flux PR was the only one you need. But I hadn't actually proven it. So tonight I rolled Flux back and let it update again.
 
-**First, the fix.** I'd written about the Renovate fix, but it wasn't in my repo yet. Oops. I added the `packageRules` block to `renovate.json` and pushed it.
+**First, the fix.** I'd written about the Renovate fix, but it wasn't in my repo yet. Oops. I added the `packageRules` block to `renovate.json` and pushed it. This is the full file now:
+
+```json
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "kubernetes": {
+    "fileMatch": [
+      "\\.yaml$"
+    ]
+  },
+  "packageRules": [
+    {
+      "matchManagers": ["kubernetes"],
+      "matchFileNames": ["clusters/**/flux-system/**"],
+      "enabled": false
+    }
+  ]
+}
+```
+
+The `kubernetes` part makes Renovate scan every `.yaml` file. The `packageRules` part makes it skip the Flux folder, so only the flux manager handles Flux.
 
 **Then the rollback.** With GitOps you don't touch the cluster directly. You change Git, and Flux follows. So I reverted the commit from the old Flux PR:
 
